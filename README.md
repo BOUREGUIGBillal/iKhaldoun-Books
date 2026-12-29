@@ -5,6 +5,21 @@
   <img src="./assets/hero-banner.svg" alt="مكتبة ابن خلدون — iKhaldoun-Books" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ikhaldoun-signature-dark.svg">
+  <img src="./assets/ikhaldoun-signature-light.svg" alt="IKHALDOUN tank-track signature" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/barrage-dark.svg">
+  <img src="./assets/barrage-light.svg" alt="IKHALDOUN animated brick barrage" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/convoy-dark.svg">
+  <img src="./assets/convoy-light.svg" alt="IKHALDOUN convoy animation" width="100%">
+</picture>
+
 **English** | [العربية](#arabic)
 
 iKhaldoun-Books is a library management system consisting of a browser-based administration panel and a Flutter mobile application. Both clients use Firebase for authentication and data, while Firebase Cloud Functions handle scheduled reminders and user notification updates.

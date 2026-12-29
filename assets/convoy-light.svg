@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">IKHALDOUN convoy</title>
+  <desc id="desc">Moving convoy animation for a light background</desc>
+  <rect width="1200" height="220" rx="24" fill="#f1f5f9"/>
+  <path d="M0 174H1200" stroke="#94a3b8" stroke-width="4"/>
+  <g fill="#2563eb">
+    <rect x="-180" y="112" width="170" height="58" rx="10">
+      <animate attributeName="x" from="-180" to="1220" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-410" y="112" width="170" height="58" rx="10">
+      <animate attributeName="x" from="-410" to="990" dur="8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g fill="#60a5fa">
+    <circle cx="-138" cy="174" r="22"><animate attributeName="cx" from="-138" to="1262" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="-52" cy="174" r="22"><animate attributeName="cx" from="-52" to="1348" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="-368" cy="174" r="22"><animate attributeName="cx" from="-368" to="1032" dur="8s" repeatCount="indefinite"/></circle>
+  </g>
+  <g fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3">
+    <rect x="-150" y="92" width="50" height="22" rx="5"><animate attributeName="x" from="-150" to="1250" dur="8s" repeatCount="indefinite"/></rect>
+    <rect x="-380" y="92" width="50" height="22" rx="5"><animate attributeName="x" from="-380" to="1020" dur="8s" repeatCount="indefinite"/></rect>
+  </g>
+  <text x="600" y="58" text-anchor="middle" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="10">IKHALDOUN CONVOY</text>
+</svg>
