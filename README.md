@@ -1,145 +1,165 @@
-# iKhaldoun-Books
+<div align="center">
 
-<div align="right">
-  <a href="#العربية">العربية</a> | <a href="#english">English</a>
+# iKhaldoun-Books
+### Bibliotheca Universitatis Ibn Khaldoun - Tiaret
+**نظام مكتبي أكاديمي ذكي لجامعة ابن خلدون - تيارت**
+
+<p dir="rtl" align="center">
+  <b>منصة رقمية متكاملة لاستعارة الكتب وإدارة المكتبة الجامعية</b>
+</p>
+
+<a href="#العربية">العربية</a> | <a href="#english">English</a>
+
 </div>
+
+---
 
 <table>
   <tr>
-    <td width="190" align="center" valign="middle">
-      <img src="./mobile-app/images/ibnkhaldoun.png" alt="Ibn Khaldoun Library emblem" width="170">
+    <td width="200" align="center" valign="middle">
+      <img src="./mobile-app/images/ibnkhaldoun.png" alt="Ibn Khaldoun Library emblem" width="180">
     </td>
     <td valign="middle">
       <h3><em>Bibliotheca Universitatis Ibn Khaldoun - Tiaret</em></h3>
-      <strong>نظام مكتبي أكاديمي بجامعة ابن خلدون - تيارت</strong><br>
-      A digital library and borrowing platform for students and librarians.
+      <p><strong>تراث عريق في خدمة المعرفة الأكاديمية الرقمية</strong></p>
+      <p>A unified library management and book reservation platform for the students and academic staff of <b>Université Ibn Khaldoun - Tiaret</b> (UT Tiaret), featuring a cross-platform Flutter client and a dedicated web administration panel backed by secure Firebase services.</p>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-Mobile-173f35?logo=flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Dart-Application-0b6b53?logo=dart&logoColor=white" alt="Dart">
-  <img src="https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20FCM-c8a66a?logo=firebase&logoColor=173f35" alt="Firebase">
-  <img src="https://img.shields.io/badge/Web-Admin%20Panel-173f35" alt="Web Admin Panel">
+  <img src="https://img.shields.io/badge/Flutter-Mobile_App-1b4d3e?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-Application-0b6b53?style=flat-square&logo=dart&logoColor=white" alt="Dart">
+  <img src="https://img.shields.io/badge/Firebase-Auth_%7C_Firestore_%7C_FCM-d9a74a?style=flat-square&logo=firebase&logoColor=1b4d3e" alt="Firebase">
+  <img src="https://img.shields.io/badge/Web-Admin_Panel-1b4d3e?style=flat-square&logo=html5&logoColor=white" alt="Admin Panel">
+  <img src="https://img.shields.io/badge/License-MIT-0b6b53?style=flat-square" alt="License">
 </p>
+
+---
 
 <a id="english"></a>
 
-## Academic Library, Modern Collection
+## 🌟 Overview
 
-**iKhaldoun-Books** is a library management system for the academic community of **Université Ibn Khaldoun - Tiaret**. It brings catalog discovery and borrowing into a single Flutter experience, while an administrative web panel gives librarians a clear workspace for managing users, books, loans, and notices.
+**iKhaldoun-Books** bridges traditional academic archival standards with modern mobile and web technology. Named after the historic **Université Ibn Khaldoun - Tiaret**, the system delivers:
+- **For Students:** A frictionless Flutter mobile experience to search the library catalog, inspect book details, request borrowings, track active loans, and receive automated return reminders.
+- **For Librarians:** A responsive web administration console to manage catalog inventories, review student accounts, approve or decline reservation requests, and coordinate notification schedules.
 
-The project combines the readability of a traditional library catalogue with connected mobile and web workflows. Firebase Authentication secures access, Cloud Firestore stores the collection and borrowing records, and Firebase Cloud Messaging delivers timely return reminders.
+---
 
-## Features
+## 🏗️ Architecture & Workflows
 
-### For Students
-
-- Browse the library catalogue and open book details.
-- Search for titles and discover relevant volumes.
-- Request or track book borrowings.
-- View borrowing history and account profile information.
-- Receive Firebase Cloud Messaging reminders.
-
-### For Librarians
-
-- Review the library dashboard.
-- Manage student accounts and administrative access.
-- Create, update, and maintain book records.
-- Approve, inspect, and manage borrowing records.
-- Coordinate return reminders and notification delivery.
-
-## Architecture & Borrowing Workflow
-
+### System Architecture
 ```mermaid
 flowchart LR
-    Student["Student<br/>Flutter app"]
-    Librarian["Librarian<br/>Web admin panel"]
-    Auth["Firebase Authentication"]
-    Data["Cloud Firestore"]
-    FCM["Firebase Cloud Messaging"]
-    Functions["Scheduled Cloud Functions"]
+    subgraph Mobile ["Student App (Flutter)"]
+        UI[Catalog & UI]
+    end
+    subgraph Web ["Librarian Panel (Web)"]
+        Admin[Dashboard & Control]
+    end
+    subgraph Backend ["Firebase Cloud"]
+        Auth[Firebase Authentication]
+        Firestore[Cloud Firestore]
+        Functions[Cloud Functions]
+        FCM[Cloud Messaging]
+    end
 
-    Student -->|Sign in| Auth
-    Student -->|Catalogue & borrow requests| Data
-    Librarian -->|Authentication & management| Auth
-    Librarian -->|Users, books & loans| Data
-    Data -->|Scheduled review| Functions
-    Functions -->|Return reminders| FCM
-    FCM -->|Notifications| Student
-    FCM -->|Notices| Librarian
+    Mobile -->|Sign in / Auth| Auth
+    Mobile -->|Borrow Requests| Firestore
+    Admin -->|Staff Auth| Auth
+    Admin -->|Inventory & Loan Mgmt| Firestore
+    Firestore -->|Scheduled Triggers| Functions
+    Functions -->|Push Reminders| FCM
+    FCM -->|Alerts| Mobile
 ```
 
+### Borrowing Lifecycle Flow
 ```mermaid
 flowchart TD
-    A["Student searches catalogue"] --> B["Student submits borrowing request"]
-    B --> C["Request stored in Cloud Firestore"]
-    C --> D["Librarian reviews request"]
-    D -->|Approved| E["Loan becomes active"]
-    D -->|Declined| F["Student receives status"]
-    E --> G["Due-date reminder is scheduled"]
-    G --> H["FCM notification is sent"]
-    H --> I["Student returns book"]
-    I --> J["Librarian records return"]
+    A["Student browses catalog"] --> B["Submits book reservation"]
+    B --> C["Record stored in Cloud Firestore"]
+    C --> D["Librarian inspects request in Admin Panel"]
+    D -->|Approve| E["Loan status updated to active"]
+    D -->|Decline| F["Notice sent to student"]
+    E --> G["Due-date automated schedule set"]
+    G --> H["FCM reminder sent before deadline"]
+    H --> I["Student returns book to library"]
+    I --> J["Librarian records return in system"]
 ```
 
+---
+
+## 📊 Feature Comparison
+
+| Capability | Student App (Flutter) | Web Admin Panel (Librarians) |
+| :--- | :--- | :--- |
+| **Primary Audience** | University Students & Researchers | Library Staff & Administrators |
+| **Authentication** | Email & Password (Firebase Auth) | Secure Role-Verified Sign-In |
+| **Catalog Discovery** | Full text search & category filtering | Full inventory management (CRUD) |
+| **Loan Operations** | Request and track active borrowings | Approve, reject, and inspect all loans |
+| **Notifications** | Push alerts & due-date reminders via FCM | Administrative notice oversight |
+
+---
+
 <details open>
-<summary><strong>Quick start</strong></summary>
+<summary><strong>🚀 Quick Start & Installation</strong></summary>
 
 ### Prerequisites
+- **Git** & **Flutter SDK** (stable channel)
+- **Firebase CLI** & an active Firebase project (Auth, Firestore, FCM)
+- **Python 3** or a local static file server for testing the web admin panel
 
-- Git
-- Flutter SDK
-- A Firebase project
-- Firebase CLI
-- Node.js for the admin panel tooling and Cloud Functions
-
-### Clone and prepare
-
+### 1. Clone Repository
 ```bash
 git clone https://github.com/BOUREGUIGBillal/iKhaldoun-Books.git
 cd iKhaldoun-Books
 ```
 
-Follow the `.example` setup below before running either client.
+### 2. Configure Firebase Examples
+Before running the apps, copy the tracked template files into your active local configuration (see the **Firebase Configuration** section below):
+```powershell
+# Flutter configuration
+Copy-Item mobile-app/lib/firebase_options.example.dart mobile-app/lib/firebase_options.dart
+Copy-Item mobile-app/android/app/google-services.example.json mobile-app/android/app/google-services.json
 
-### Run the Flutter application
+# Web Admin configuration
+Copy-Item admin-panel/public/js/firebase-config.example.js admin-panel/public/js/firebase-config.js
+```
 
+### 3. Run the Flutter Student App
 ```bash
 cd mobile-app
 flutter pub get
 flutter run
 ```
 
-### Serve the web admin panel
-
+### 4. Serve the Web Admin Panel
 ```bash
 cd admin-panel/public
 python -m http.server 8080
 ```
-
-Open `http://localhost:8080/html/login.html`.
+Open `http://localhost:8080/html/login.html` in your browser.
 
 </details>
 
 <details>
-<summary><strong>Repository structure</strong></summary>
+<summary><strong>📂 Repository Structure</strong></summary>
 
 ```text
 iKhaldoun-Books/
 ├── README.md
 ├── admin-panel/
 │   ├── public/
-│   │   ├── html/               # Login and librarian pages
-│   │   ├── js/                 # Dashboard, catalogue and loan logic
-│   │   ├── css/                # Web admin styles
+│   │   ├── html/               # Librarian login & management views
+│   │   ├── js/                 # Dashboard state, catalogue, & loan controller logic
+│   │   ├── css/                # Styling and responsive layout assets
 │   │   └── firebase-messaging-sw.js
 │   └── functions/
-│       └── index.js            # Scheduled reminders and FCM updates
+│       └── index.js            # Automated Cloud Functions & return reminders
 └── mobile-app/
     ├── lib/
-    │   ├── screens/            # Student interface
+    │   ├── screens/            # Student interface screens & catalog views
     │   └── firebase_options.example.dart
     ├── android/app/
     │   └── google-services.example.json
@@ -150,56 +170,34 @@ iKhaldoun-Books/
 </details>
 
 <details>
-<summary><strong>Firebase .example configuration setup</strong></summary>
+<summary><strong>⚙️ Firebase .example Configuration Setup</strong></summary>
 
-Create local configuration copies from the tracked templates only. Never commit the resulting local files or real credentials.
+To maintain security, real keys are excluded from version control. Use the provided `.example` templates:
 
-| Local source template | Ignored/generated local target |
-|---|---|
+| Template File | Target Local File (Ignored) |
+| :--- | :--- |
 | `mobile-app/lib/firebase_options.example.dart` | `mobile-app/lib/firebase_options.dart` |
 | `mobile-app/android/app/google-services.example.json` | `mobile-app/android/app/google-services.json` |
 | `admin-panel/public/js/firebase-config.example.js` | `admin-panel/public/js/firebase-config.js` |
 
-### Flutter
-
-Copy the template:
-
-```powershell
-Copy-Item mobile-app/lib/firebase_options.example.dart mobile-app/lib/firebase_options.dart
-Copy-Item mobile-app/android/app/google-services.example.json mobile-app/android/app/google-services.json
-```
-
-Use Firebase Console values only in local copies. Pass supported values to Flutter with `--dart-define`:
-
+#### Flutter Dart-Define Injection
+You can also inject project keys dynamically during compilation:
 ```bash
 flutter run \
   --dart-define=FIREBASE_PROJECT_ID=YOUR_PROJECT_ID \
-  --dart-define=FIREBASE_MESSAGING_SENDER_ID=YOUR_MESSAGING_SENDER_ID \
+  --dart-define=FIREBASE_MESSAGING_SENDER_ID=YOUR_SENDER_ID \
   --dart-define=FIREBASE_WEB_API_KEY=YOUR_WEB_API_KEY \
   --dart-define=FIREBASE_WEB_APP_ID=YOUR_WEB_APP_ID \
   --dart-define=FIREBASE_ANDROID_API_KEY=YOUR_ANDROID_API_KEY \
   --dart-define=FIREBASE_ANDROID_APP_ID=YOUR_ANDROID_APP_ID
 ```
 
-The remaining platform names are defined in `firebase_options.example.dart`, including `FIREBASE_AUTH_DOMAIN`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_IOS_API_KEY`, `FIREBASE_IOS_APP_ID`, and `FIREBASE_IOS_BUNDLE_ID`.
-
-### Admin web panel
-
-Copy the template and provide the Firebase web configuration locally:
-
-```powershell
-Copy-Item admin-panel/public/js/firebase-config.example.js admin-panel/public/js/firebase-config.js
-```
-
-Do not place real service-account credentials in browser JavaScript or Firebase Functions source.
-
 </details>
 
 <details>
-<summary><strong>Secret verification</strong></summary>
+<summary><strong>🔒 Secret Verification & Security Checklist</strong></summary>
 
-Before committing or deploying:
-
+Before committing changes or publishing updates, verify that no credentials are leaked:
 ```bash
 git status
 git check-ignore -v mobile-app/lib/firebase_options.dart
@@ -207,48 +205,46 @@ git check-ignore -v mobile-app/android/app/google-services.json
 git grep -n "AIza"
 ```
 
-- The ignore checks should identify the local Flutter and Android configuration files.
-- `git grep -n "AIza"` should return no real tracked API keys.
-- Revoke and rotate any credential that has been exposed; deleting it from the latest commit is not sufficient.
+- **Credential Hygiene:** Never commit real API keys, service-account JSON files, keystores, or `.env` secrets.
+- **Access Control:** Enforce least-privilege Firebase Firestore and Storage security rules for every authenticated route.
+- **Role Verification:** Require explicit backend or custom-claim role validation before granting administrative privileges to any user.
 
 </details>
-
-## Security Checklist
-
-- Keep Firebase configuration in ignored local files or injected local build configuration.
-- Never commit service-account JSON, private keys, keystores, `.env` files, or signing credentials.
-- Restrict browser and platform API keys to authorized domains, bundle IDs, and required APIs.
-- Use Firebase Authentication and least-privilege Firestore/Storage rules for every protected operation.
-- Do not treat a public Firebase API key or a dashboard URL as authorization.
-- Require a deliberate role check before granting librarian or administrative capabilities.
-- Review notification, borrowing, and user-management logic before production deployment.
-- If a real secret is committed, rotate it immediately and purge it from Git history across all clones.
 
 ---
 
 <a id="العربية"></a>
 
-# iKhaldoun-Books — العربية
+<div dir="rtl">
 
-## نبذة أكاديمية
+# iKhaldoun-Books — النسخة العربية
 
-مشروع **iKhaldoun-Books** نظام رقمي للمكتبة الجامعية التابعة لـ**جامعة ابن خلدون - تيارت**، ويجمع خدمات استعارة الكتب والعمل الإداري في تجربة تربط الطلاب بالمكتبيين.
+## 🏛️ نبذة عن النظام والمكتبة
 
-- **للطلاب:** تصفح العناوين، عرض تفاصيل الكتب، متابعة الاستعارات، وإدارة الملف الشخصي.
-- **للمكتبيين:** إدارة المستخدمين والكتب وطلبات الاستعارة والتنبيهات عبر لوحة إدارة ويب.
-- **التقنيات:** Flutter وFirebase Authentication وCloud Firestore وFirebase Cloud Messaging وFirebase Functions.
+يُعد مشروع **iKhaldoun-Books** نظاماً أكاديمياً متكاملاً لإدارة المكتبات الجامعية وخدمات استعارة الكتب لصالح **جامعة ابن خلدون - تيارت**. يربط النظام بين الطلاب والباحثين وفريق الإدارة والمكتبيين عبر بيئة رقمية موثوقة.
 
-<details>
-<summary><strong>إعداد Firebase المحلي</strong></summary>
+### 📱 مميزات النظام الأساسية
+- **تطبيق الطالب (Flutter):** استعراض شامل لفهرس المكتبة، البحث السريع عن العناوين، تقديم طلبات الاستعارة، ومتابعة حالة الكتب والتنبيهات.
+- **لوحة إدارة الويب:** مساحة تحكم خاصة بالمكتبيين لإدارة المستخدمين، إضافة وتحديث الكتب، اعتماد طلبات الاستعارة، ومراقبة المواعيد النهائية.
+- **بنية Firebase الآمنة:** توثيق المستخدمين (Authentication)، تخزين البيانات السحابي (Cloud Firestore)، والتنبيهات الفورية (FCM).
 
-انسخ القوالب فقط من الملفات التالية، ولا ترفع النسخ المحلية أو بيانات الاعتماد الحقيقية:
+---
+
+## 🛠️ دليل الإعداد السريع
 
 ```powershell
+# نسخ قوالب الإعدادات المحلية
 Copy-Item mobile-app/lib/firebase_options.example.dart mobile-app/lib/firebase_options.dart
 Copy-Item mobile-app/android/app/google-services.example.json mobile-app/android/app/google-services.json
 Copy-Item admin-panel/public/js/firebase-config.example.js admin-panel/public/js/firebase-config.js
 ```
 
-استخدم القيم التي يوفرها Firebase Console داخل النسخ المحلية، أو مرّرها إلى Flutter عبر `--dart-define`. لا تعتمد المفاتيح العامة وحدها للتصريح، بل فعّل قواعد Firestore وStorage وقم بتقييد المفاتيح والهوية الصادرة عنها.
+استخدم بيانات مشروعك الخاص من لوحة تحكم Firebase Console داخل هذه الملفات المحلية غير المتبوعة، مع الالتزام التام بقواعد الأمان وصلاحيات الوصول.
 
-</details>
+</div>
+
+---
+
+<div align="center">
+  <small>Bibliotheca Universitatis Ibn Khaldoun - Tiaret • All Rights Reserved</small>
+</div>
