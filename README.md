@@ -1,5 +1,10 @@
 # iKhaldoun-Books
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-banner.svg">
+  <img src="./assets/hero-banner.svg" alt="مكتبة ابن خلدون — iKhaldoun-Books" width="100%">
+</picture>
+
 **English** | [العربية](#arabic)
 
 iKhaldoun-Books is a library management system consisting of a browser-based administration panel and a Flutter mobile application. Both clients use Firebase for authentication and data, while Firebase Cloud Functions handle scheduled reminders and user notification updates.
@@ -30,6 +35,21 @@ The `mobile-app/` directory is a Flutter application using:
 - Android, iOS, web, Windows, macOS, and Linux project folders
 
 The main application code is under `mobile-app/lib/`. Android Firebase configuration is read from `android/app/google-services.json`, and Flutter platform options are read from `lib/firebase_options.dart`.
+
+## System diagram
+
+```mermaid
+flowchart LR
+    Mobile["mobile-app<br/>Flutter + Firebase SDK"]
+    Admin["admin-panel<br/>Web dashboard"]
+    Functions["Firebase Functions<br/>Scheduled reminders"]
+    Firebase["Firebase<br/>Auth + Firestore + FCM"]
+
+    Mobile -->|Authenticate and read/write| Firebase
+    Admin -->|Admin operations and FCM| Firebase
+    Firebase -->|Firestore triggers| Functions
+    Functions -->|Send notifications| Firebase
+```
 
 ## Repository structure
 
@@ -70,6 +90,9 @@ Optional for web preview:
 firebase login
 firebase use --add
 ```
+
+<details>
+<summary><strong>Local setup — click to expand</strong></summary>
 
 ## Local Firebase setup
 
@@ -163,6 +186,26 @@ Before loading `firebase-config.js`, inject the real Firebase web configuration 
 Alternatively, replace the template placeholders in the local copy of `firebase-config.js`. Do not commit real values.
 
 For Firebase Cloud Messaging, configure the real values locally in `admin-panel/public/firebase-messaging-sw.js` as well. The service worker does not have access to `window.__FIREBASE_CONFIG__`, so it must receive an equivalent local configuration. Use the Firebase web app config generated in Firebase Console and keep the service-worker file free of committed real credentials.
+
+</details>
+
+<details>
+<summary><strong>Firebase .example templates — click to expand</strong></summary>
+
+Use these tracked templates to recreate ignored local configuration files; never commit the real files.
+
+| Tracked template | Ignored local file |
+|---|---|
+| `mobile-app/lib/firebase_options.example.dart` | `mobile-app/lib/firebase_options.dart` |
+| `mobile-app/android/app/google-services.example.json` | `mobile-app/android/app/google-services.json` |
+| `admin-panel/public/js/firebase-config.example.js` | `admin-panel/public/js/firebase-config.js` |
+
+- Flutter values can be supplied with `--dart-define` and are consumed by `String.fromEnvironment(...)`.
+- Android values come from the Firebase Console's Android app and belong in `google-services.json`.
+- Browser values belong in `firebase-config.js` under `window.__FIREBASE_CONFIG__`.
+- Apply matching web values locally to `admin-panel/public/firebase-messaging-sw.js`.
+
+</details>
 
 ## Running locally
 
