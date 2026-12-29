@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Borrow Requests - Library Management System</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    .tabs {
+      display: flex;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .tab {
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-bottom: none;
+      margin-right: 0.5rem;
+    }
+    .tab.active {
+      border-color: var(--border-color);
+      border-bottom-color: white;
+      margin-bottom: -1px;
+      background-color: white;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .countdown {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+    .search-bar {
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: end;
+    }
+    .search-bar input {
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>Library Admin</h2>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="users.html">Users</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="borrows.html" class="active">Borrow Requests</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h1>Borrow Requests</h1>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab active" data-tab="pending">Pending Requests</div>
+        <div class="tab" data-tab="active">Active Borrows</div>
+      </div>
+
+      <!-- Pending Requests Tab -->
+      <div id="pendingTab" class="tab-content active">
+        <div class="search-bar">
+          <input type="text" id="pendingSearch" placeholder="Search by user or book..." />
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table id="pendingTable">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Book</th>
+                  <th>Request Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Borrows Tab -->
+      <div id="activeTab" class="tab-content">
+        <div class="search-bar">
+          <input type="text" id="activeSearch" placeholder="Search by user or book..." />
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table id="activeTable">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Book</th>
+                  <th>Borrow Date</th>
+                  <th>Due Date</th>
+                  <th>Time Remaining</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <!-- Firebase Config -->
+  <script src="../js/firebase-config.js"></script>
+
+  <!-- Borrow Requests Logic -->
+  <script src="../js/borrows.js"></script>
+</body>
+</html>
