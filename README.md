@@ -4,6 +4,14 @@
 ### Bibliotheca Universitatis Ibn Khaldoun - Tiaret
 **نظام مكتبي أكاديمي ذكي لجامعة ابن خلدون - تيارت**
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ikhaldoun-signature-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/ikhaldoun-signature-light.svg">
+    <img alt="iKhaldoun Signature" src="assets/ikhaldoun-signature-light.svg" width="400">
+  </picture>
+</p>
+
 <p dir="rtl" align="center">
   <b>منصة رقمية متكاملة لاستعارة الكتب وإدارة المكتبة الجامعية</b>
 </p>
@@ -22,28 +30,29 @@
     <td valign="middle">
       <h3><em>Bibliotheca Universitatis Ibn Khaldoun - Tiaret</em></h3>
       <p><strong>تراث عريق في خدمة المعرفة الأكاديمية الرقمية</strong></p>
-      <p>A unified library management and book reservation platform for the students and academic staff of <b>Université Ibn Khaldoun - Tiaret</b> (UT Tiaret), featuring a cross-platform Flutter client and a dedicated web administration panel backed by secure Firebase services.</p>
+      <p>A unified library management and book reservation platform for the students and academic staff of <b>Université Ibn Khaldoun - Tiaret</b> (UT Tiaret). This system delivers a prestige digital experience for the scholarly community, combining archival heritage with modern mobile and web technology.</p>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-Mobile_App-1b4d3e?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Dart-Application-0b6b53?style=flat-square&logo=dart&logoColor=white" alt="Dart">
-  <img src="https://img.shields.io/badge/Firebase-Auth_%7C_Firestore_%7C_FCM-d9a74a?style=flat-square&logo=firebase&logoColor=1b4d3e" alt="Firebase">
-  <img src="https://img.shields.io/badge/Web-Admin_Panel-1b4d3e?style=flat-square&logo=html5&logoColor=white" alt="Admin Panel">
-  <img src="https://img.shields.io/badge/License-MIT-0b6b53?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/Flutter-Mobile_App-1b4d3e?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-Application-0b6b53?style=for-the-badge&logo=dart&logoColor=white" alt="Dart">
+  <img src="https://img.shields.io/badge/Firebase-Auth_%7C_Firestore_%7C_FCM-d9a74a?style=for-the-badge&logo=firebase&logoColor=1b4d3e" alt="Firebase">
+  <img src="https://img.shields.io/badge/Web-Admin_Panel-1b4d3e?style=for-the-badge&logo=html5&logoColor=white" alt="Admin Panel">
 </p>
 
 ---
 
 <a id="english"></a>
 
-## 🌟 Overview
+## 🏛️ Project Identity
 
-**iKhaldoun-Books** bridges traditional academic archival standards with modern mobile and web technology. Named after the historic **Université Ibn Khaldoun - Tiaret**, the system delivers:
-- **For Students:** A frictionless Flutter mobile experience to search the library catalog, inspect book details, request borrowings, track active loans, and receive automated return reminders.
-- **For Librarians:** A responsive web administration console to manage catalog inventories, review student accounts, approve or decline reservation requests, and coordinate notification schedules.
+**iKhaldoun-Books** bridges traditional academic archival standards with modern mobile and web technology. Inspired by the scholarly legacy of **Ibn Khaldoun**, the platform is designed with an identity of archival ivory, emerald green, and burnished brass.
+
+### 🌟 Value Proposition
+- **For Students:** A frictionless Flutter mobile experience to search the library catalog, inspect book details, request borrowings, and receive automated return reminders.
+- **For Librarians:** A responsive web administration console to manage inventories, review student accounts, and coordinate loan approvals.
 
 ---
 
@@ -106,9 +115,9 @@ flowchart TD
 <summary><strong>🚀 Quick Start & Installation</strong></summary>
 
 ### Prerequisites
-- **Git** & **Flutter SDK** (stable channel)
-- **Firebase CLI** & an active Firebase project (Auth, Firestore, FCM)
-- **Python 3** or a local static file server for testing the web admin panel
+- **Git** & **Flutter SDK**
+- **Firebase CLI** & an active Firebase project
+- **Python 3** (for serving the web admin panel locally)
 
 ### 1. Clone Repository
 ```bash
@@ -117,7 +126,7 @@ cd iKhaldoun-Books
 ```
 
 ### 2. Configure Firebase Examples
-Before running the apps, copy the tracked template files into your active local configuration (see the **Firebase Configuration** section below):
+Copy the tracked template files into your active local configuration:
 ```powershell
 # Flutter configuration
 Copy-Item mobile-app/lib/firebase_options.example.dart mobile-app/lib/firebase_options.dart
@@ -150,46 +159,12 @@ Open `http://localhost:8080/html/login.html` in your browser.
 iKhaldoun-Books/
 ├── README.md
 ├── admin-panel/
-│   ├── public/
-│   │   ├── html/               # Librarian login & management views
-│   │   ├── js/                 # Dashboard state, catalogue, & loan controller logic
-│   │   ├── css/                # Styling and responsive layout assets
-│   │   └── firebase-messaging-sw.js
-│   └── functions/
-│       └── index.js            # Automated Cloud Functions & return reminders
+│   ├── public/                 # Librarian login & management views
+│   └── functions/              # Automated Cloud Functions & return reminders
 └── mobile-app/
-    ├── lib/
-    │   ├── screens/            # Student interface screens & catalog views
-    │   └── firebase_options.example.dart
-    ├── android/app/
-    │   └── google-services.example.json
-    └── images/
-        └── ibnkhaldoun.png
-```
-
-</details>
-
-<details>
-<summary><strong>⚙️ Firebase .example Configuration Setup</strong></summary>
-
-To maintain security, real keys are excluded from version control. Use the provided `.example` templates:
-
-| Template File | Target Local File (Ignored) |
-| :--- | :--- |
-| `mobile-app/lib/firebase_options.example.dart` | `mobile-app/lib/firebase_options.dart` |
-| `mobile-app/android/app/google-services.example.json` | `mobile-app/android/app/google-services.json` |
-| `admin-panel/public/js/firebase-config.example.js` | `admin-panel/public/js/firebase-config.js` |
-
-#### Flutter Dart-Define Injection
-You can also inject project keys dynamically during compilation:
-```bash
-flutter run \
-  --dart-define=FIREBASE_PROJECT_ID=YOUR_PROJECT_ID \
-  --dart-define=FIREBASE_MESSAGING_SENDER_ID=YOUR_SENDER_ID \
-  --dart-define=FIREBASE_WEB_API_KEY=YOUR_WEB_API_KEY \
-  --dart-define=FIREBASE_WEB_APP_ID=YOUR_WEB_APP_ID \
-  --dart-define=FIREBASE_ANDROID_API_KEY=YOUR_ANDROID_API_KEY \
-  --dart-define=FIREBASE_ANDROID_APP_ID=YOUR_ANDROID_APP_ID
+    ├── lib/                    # Student interface screens & catalog views
+    ├── images/                 # App assets & Ibn Khaldoun emblem
+    └── android/app/            # Android-specific configuration
 ```
 
 </details>
@@ -205,9 +180,9 @@ git check-ignore -v mobile-app/android/app/google-services.json
 git grep -n "AIza"
 ```
 
-- **Credential Hygiene:** Never commit real API keys, service-account JSON files, keystores, or `.env` secrets.
-- **Access Control:** Enforce least-privilege Firebase Firestore and Storage security rules for every authenticated route.
-- **Role Verification:** Require explicit backend or custom-claim role validation before granting administrative privileges to any user.
+- **Credential Hygiene:** Never commit real API keys, service-account JSON files, or signing credentials.
+- **Access Control:** Enforce least-privilege Firebase Firestore security rules for every authenticated route.
+- **Role Verification:** Require explicit role validation before granting administrative privileges.
 
 </details>
 
@@ -221,12 +196,12 @@ git grep -n "AIza"
 
 ## 🏛️ نبذة عن النظام والمكتبة
 
-يُعد مشروع **iKhaldoun-Books** نظاماً أكاديمياً متكاملاً لإدارة المكتبات الجامعية وخدمات استعارة الكتب لصالح **جامعة ابن خلدون - تيارت**. يربط النظام بين الطلاب والباحثين وفريق الإدارة والمكتبيين عبر بيئة رقمية موثوقة.
+يُعد مشروع **iKhaldoun-Books** نظاماً أكاديمياً متكاملاً لإدارة المكتبات الجامعية وخدمات استعارة الكتب لصالح **جامعة ابن خلدون - تيارت**. يربط النظام بين الطلاب وفريق الإدارة عبر بيئة رقمية موثوقة تعكس التراث الأكاديمي العريق.
 
 ### 📱 مميزات النظام الأساسية
-- **تطبيق الطالب (Flutter):** استعراض شامل لفهرس المكتبة، البحث السريع عن العناوين، تقديم طلبات الاستعارة، ومتابعة حالة الكتب والتنبيهات.
-- **لوحة إدارة الويب:** مساحة تحكم خاصة بالمكتبيين لإدارة المستخدمين، إضافة وتحديث الكتب، اعتماد طلبات الاستعارة، ومراقبة المواعيد النهائية.
-- **بنية Firebase الآمنة:** توثيق المستخدمين (Authentication)، تخزين البيانات السحابي (Cloud Firestore)، والتنبيهات الفورية (FCM).
+- **تطبيق الطالب (Flutter):** استعراض الفهرس، تقديم طلبات الاستعارة، ومتابعة حالة الكتب.
+- **لوحة إدارة الويب:** مساحة تحكم خاصة بالمكتبيين لإدارة المخزون والطلاب والطلبات.
+- **بنية Firebase:** توثيق المستخدمين، تخزين البيانات السحابي، والتنبيهات الفورية.
 
 ---
 
@@ -239,7 +214,7 @@ Copy-Item mobile-app/android/app/google-services.example.json mobile-app/android
 Copy-Item admin-panel/public/js/firebase-config.example.js admin-panel/public/js/firebase-config.js
 ```
 
-استخدم بيانات مشروعك الخاص من لوحة تحكم Firebase Console داخل هذه الملفات المحلية غير المتبوعة، مع الالتزام التام بقواعد الأمان وصلاحيات الوصول.
+استخدم بيانات مشروعك الخاص داخل هذه الملفات المحلية، مع الالتزام التام بقواعد الأمان.
 
 </div>
 
